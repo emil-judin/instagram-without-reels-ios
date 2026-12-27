@@ -1,6 +1,8 @@
-![Instagram Without Reels: userscript for Safari on iOS](assets/banner.png)
+![Instagram Without Reels: unofficial userscript for Safari on iOS](assets/banner.png)
 
 # Instagram Without Reels
+
+**Unofficial project. Not affiliated with, endorsed by or sponsored by Instagram or Meta. Instagram is a trademark of Meta.**
 
 A userscript for instagram.com in Safari on iOS. It blocks the Reels feed and the Explore grid and changes a few other parts of the mobile website. It doesn't modify the Instagram app.
 
@@ -66,5 +68,3 @@ npm test
 ```
 
 The tests run the script in WebKit and Chromium against a mock of Instagram's pages. GitHub Actions runs them on every push. They don't detect changes on the real website.
-
-Not affiliated with Instagram or Meta.
