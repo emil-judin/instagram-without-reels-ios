@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "Checks for the Instagram userscript. The script itself needs none of this.",
+  "scripts": {
+    "check": "node tests/static.js",
+    "test:webkit": "node tests/browser.js webkit",
+    "test:chromium": "node tests/browser.js chromium",
+    "test": "npm run check && npm run test:webkit && npm run test:chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
