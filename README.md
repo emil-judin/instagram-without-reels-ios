@@ -1,3 +1,5 @@
+![Instagram Without Reels: userscript for Safari on iOS](assets/banner.png)
+
 # Instagram Without Reels
 
 A userscript for instagram.com in Safari on iOS. It blocks the Reels feed and the Explore grid and changes a few other parts of the mobile website. It doesn't modify the Instagram app.
