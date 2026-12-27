@@ -1,64 +1,61 @@
 # Instagram Without Reels
 
-A small userscript for Instagram's website in Safari on the iPhone. It removes the endless parts (Reels feed, Explore grid) and keeps what involves people: home feed, stories, chats, profiles, search and single reels that friends send you.
+A userscript for instagram.com in Safari on iOS. It blocks the Reels feed and the Explore grid and changes a few other parts of the mobile website. It doesn't modify the Instagram app.
 
-It runs in the browser, on top of the normal website. The Instagram app isn't touched or needed. The script loads nothing, sends no data anywhere and has no tracking.
+## Settings
 
-## What it does
+The settings are at the top of `instagram-without-reels-ios.user.js`, in the `SETTINGS` block. All are `true` by default. `false` switches one off.
 
-Everything is on by default. To switch something off, open the script, change `true` to `false` in the `SETTINGS` block at the top, and [reload it](#updating-or-changing-settings).
-
-| Setting | What it does |
+| Setting | Effect |
 | --- | --- |
-| `hideReelsTab` | Removes the Reels button from the bottom bar |
-| `blockReelsFeed` | Sends the endless Reels feed (`/reels/`) to the home page |
-| `blockReelSwiping` | A single reel opens and plays, but you can't swipe to the next one |
-| `searchWithoutExplore` | The magnifier opens plain search, and the Explore grid is blocked |
-| `centerBottomBar` | Spreads the remaining bottom buttons evenly |
-| `hideAppPrompts` | Removes "use the app" banners and buttons |
-| `hideThreads` | Removes links and buttons to Threads |
-| `qrCodeButton` | Adds a QR code button at the top right of your own profile |
-| `doubleTapHeart` | Double-tap a chat message to react with ❤️ |
-| `biggerMessageButtons` | Larger options, reply and react buttons next to chat messages |
-| `breakageNotice` | Shows a small note if Instagram changed and a part of the script stopped working |
+| `hideReelsTab` | Hides the Reels button in the bottom bar |
+| `blockReelsFeed` | Redirects `/reels/` to the home page |
+| `blockReelSwiping` | Single reels open, swiping to the next one is blocked |
+| `searchWithoutExplore` | The search button opens `/explore/search/`, and `/explore/` redirects to the home page |
+| `centerBottomBar` | Spaces the remaining bottom buttons evenly |
+| `hideAppPrompts` | Hides "use the app" banners and buttons |
+| `hideThreads` | Hides links and buttons to Threads |
+| `qrCodeButton` | Adds a link to `/qr/` at the top right of your own profile |
+| `doubleTapHeart` | Double-tapping a chat message presses Instagram's ❤️ reaction |
+| `biggerMessageButtons` | Enlarges the options, reply and react buttons next to chat messages from 24 px to up to 48 px |
+| `breakageNotice` | Shows a note when parts of the script no longer find what they need |
 
-`doubleTapHeart` is the only setting that does something on your account: it presses Instagram's own ❤️ button when you double-tap. All others only change what you see or where a link leads.
+## Installation
 
-## Install on the iPhone
+Requires iOS 15.1 or later and the app [Userscripts](https://apps.apple.com/us/app/userscripts/id1463298887).
 
-You need iOS 15.1 or newer and the free app [Userscripts](https://apps.apple.com/us/app/userscripts/id1463298887).
-
-1. Install **Userscripts** and open it once. Choose the folder where your scripts are kept, for example one in iCloud Drive or OneDrive.
+1. Open Userscripts and choose a folder for scripts.
 2. Save `instagram-without-reels-ios.user.js` in that folder.
-3. Turn the extension on in the iPhone's Settings, under Safari > Extensions > Userscripts (on newer iOS versions Safari is under Apps). Allow it for `instagram.com` only.
-4. Open [instagram.com](https://www.instagram.com) in Safari and log in.
-5. Open the Userscripts menu once, using the button in Safari's address bar, and check that the script is listed and switched on.
+3. In the iOS settings, enable Userscripts under Safari > Extensions and allow it for `instagram.com`. On newer iOS versions, Safari is listed under Apps.
+4. Open instagram.com in a Safari tab.
 
-The Reels button should now be gone from the bottom bar.
+The script doesn't run in web apps opened full screen from the home screen, because Safari extensions aren't available there.
 
-**Use a normal Safari tab.** Safari extensions don't run in full-screen web apps that were added to the home screen.
+## Updating
 
-## Updating or changing settings
+1. Replace the file in the scripts folder. Two copies would both run.
+2. If the folder is in a cloud drive, open that app so the file syncs. Until then, iOS may use the old version.
+3. Close the Instagram tab and open it again.
 
-1. Replace or edit the script file in your scripts folder. Keep only one copy, otherwise both run.
-2. If the folder is in a cloud drive, make sure the iPhone has the new version. Open the cloud app (for example OneDrive) so it syncs, or tap the file once in the Files app. The iPhone may otherwise keep using the old file.
-3. Close the Instagram tab in Safari and open it again.
+If the old version still runs, open the Userscripts menu in Safari and reload the page.
 
-Still seeing the old version? Open the Userscripts menu in Safari once, so the extension reads the folder again, then reload the page.
+## Limitations
 
-## If something stops working
+- The script depends on the structure of Instagram's website. Changes there can break it.
+- Labels are matched in German and English. In other languages, `hideAppPrompts`, `doubleTapHeart`, `biggerMessageButtons` and `breakageNotice` may not work correctly.
+- `breakageNotice` appears after three failures in a row, at most once a day for each part. It covers the bottom bar, the Reels and search buttons, chats, reel swiping and the QR code button, but not app banners or Threads links. False alarms are possible.
+- Topic searches can still show posts and reels.
 
-Instagram changes its website often, and the script relies on how the pages are built. It checks itself while you browse: if something it needs is missing three times in a row, a small note tells you what may be broken, at most once a day. The check only looks at the page you have open. It sends nothing and keeps its counters in the browser.
+## Privacy and account
 
-It covers the bottom bar, the Reels and search buttons, chats, reel swiping and the QR code button. It can't tell when Instagram adds a new kind of app banner or Threads button, and now and then it may be wrong.
+- The script makes no network requests of its own and contains no tracking.
+- `breakageNotice` stores its counters in the browser's `localStorage` for instagram.com.
+- `doubleTapHeart` is the only setting that triggers an action on the account.
+- Instagram could detect that the page was changed. Whether it does, and with what consequences, is not known.
 
-If something is broken, update to the latest version first. To find the cause, switch the affected setting off and see whether the problem goes away.
+## Tests
 
-Icon and button labels are recognised in German and English. In other languages, `hideAppPrompts`, `doubleTapHeart` and `biggerMessageButtons` may do nothing.
-
-## Development
-
-The script is one plain JavaScript file without dependencies. Node.js is only needed for the checks:
+Requires Node.js.
 
 ```sh
 npm install
@@ -66,6 +63,6 @@ npx playwright install webkit chromium
 npm test
 ```
 
-The checks run the script in WebKit (Safari's engine) and Chromium on a small mock of Instagram's pages. They also run on GitHub after every push. They show whether a change to the script broke something, but not whether Instagram has changed its website.
+The tests run the script in WebKit and Chromium against a mock of Instagram's pages. GitHub Actions runs them on every push. They don't detect changes on the real website.
 
-This project has no connection to Instagram or Meta.
+Not affiliated with Instagram or Meta.
