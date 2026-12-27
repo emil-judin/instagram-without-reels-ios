@@ -68,3 +68,7 @@ npm test
 ```
 
 The tests run the script in WebKit and Chromium against a mock of Instagram's pages. GitHub Actions runs them on every push. They don't detect changes on the real website.
+
+## License
+
+[MIT](LICENSE). The license does not cover the Instagram logo in the images under `assets/`, which belongs to Meta.
